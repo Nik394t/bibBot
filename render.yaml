@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bible-reading-bot
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BOT_TOKEN
+        sync: false
+      - key: GROUP_CHAT_ID
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+    healthCheckPath: /health
